@@ -17,7 +17,7 @@ If more than one is installed, all of them are fixed in one run.
 ### One-liner
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ath1t/spotify-fix-linux/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ath1t/spotify-fix-linux/3b5e6850096b1e9ddeacba4b494d76246e1c2607/install.sh | bash
 ```
 
 > Piping a script into `bash` runs code sight-unseen. If you prefer, use the manual method below and read `install.sh` first — it's a single, short Bash script.
@@ -46,7 +46,7 @@ Undo every override the script applied:
 Or with the one-liner form:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ath1t/spotify-fix-linux/main/install.sh | bash -s -- revert
+curl -fsSL https://raw.githubusercontent.com/ath1t/spotify-fix-linux/3b5e6850096b1e9ddeacba4b494d76246e1c2607/install.sh | bash -s -- revert
 ```
 
 Restart Spotify afterwards to return to the default (native Wayland) behaviour.
@@ -119,3 +119,5 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 *Not affiliated with, endorsed by, or sponsored by Spotify AB. "Spotify" is a trademark of Spotify AB. This is an unofficial community workaround.*
+
+Pinned script SHA-256: `c643023e30ffd916c1a4f84ee8be890155ccd9bf91b2f05021df2e59f876a5b3` (`install.sh` at the pinned commit).
