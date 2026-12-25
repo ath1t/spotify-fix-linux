@@ -1,0 +1,16 @@
+[package]
+name = "spotify-fix"
+version = "1.0.0"
+edition = "2021"
+description = "Fix Spotify title bar on Linux Wayland via XWayland — Flatpak, Snap and APT/.deb"
+license = "MIT"
+repository = "https://github.com/ath1t/spotify-fix-linux"
+
+# Zero dependencies: single static-ish binary, nothing to audit but this crate.
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

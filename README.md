@@ -2,7 +2,7 @@
 
 Fix Spotify's broken title bar / window decorations on Linux Wayland by forcing it to run through XWayland.
 
-On Wayland sessions (GNOME, KDE Plasma, Hyprland, etc.) the Spotify desktop client — an Electron/Chromium app — can render with a missing, doubled, or unusable native title bar. This script auto-detects how Spotify is installed and applies the XWayland workaround for that package format. No system files are modified: everything is a per-user override you can undo with one command.
+On Wayland sessions (GNOME, KDE Plasma, Hyprland, etc.) the Spotify desktop client — an Electron/Chromium app — can render with a missing, doubled, or unusable native title bar. This tool auto-detects how Spotify is installed and applies the XWayland workaround for that package format. No system files are modified: everything is a per-user override you can undo with one command.
 
 **Supported installs**
 
@@ -14,39 +14,41 @@ If more than one is installed, all of them are fixed in one run.
 
 ## Install
 
-### One-liner
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/ath1t/spotify-fix-linux/3b5e6850096b1e9ddeacba4b494d76246e1c2607/install.sh | bash
-```
-
-> Piping a script into `bash` runs code sight-unseen. If you prefer, use the manual method below and read `install.sh` first — it's a single, short Bash script.
-
-### Manual
+### From source (Rust)
 
 ```bash
 git clone https://github.com/ath1t/spotify-fix-linux.git
 cd spotify-fix-linux
-chmod +x install.sh
+cargo build --release
+./target/release/spotify-fix
+```
+
+Or install the binary into `~/.cargo/bin`:
+
+```bash
+cargo install --path .
+spotify-fix
+```
+
+### Legacy Bash script
+
+The original single-file `install.sh` is kept in the repo and behaves identically:
+
+```bash
 ./install.sh
 ```
 
-Then relaunch Spotify from your app grid.
+> ⚠️ **Caution:** the tool stops any running Spotify instances so the changes take effect. Save anything you need in Spotify (e.g. an unsaved playlist edit) before running it.
 
-> ⚠️ **Caution:** the script stops any running Spotify instances so the changes take effect. Save anything you need in Spotify (e.g. an unsaved playlist edit) before running it.
+Then relaunch Spotify from your app grid.
 
 ## Revert
 
-Undo every override the script applied:
+Undo every override:
 
 ```bash
-./install.sh revert
-```
-
-Or with the one-liner form:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/ath1t/spotify-fix-linux/3b5e6850096b1e9ddeacba4b494d76246e1c2607/install.sh | bash -s -- revert
+spotify-fix revert
+# or: ./install.sh revert
 ```
 
 Restart Spotify afterwards to return to the default (native Wayland) behaviour.
@@ -89,28 +91,30 @@ Exec=spotify --enable-features=UseOzonePlatform --ozone-platform=x11 %U
 
 Revert deletes that user desktop entry.
 
-After patching a desktop entry, the script refreshes the desktop database (`update-desktop-database`) when available, and stops running Spotify instances so the next launch picks up the change.
+After patching a desktop entry, the desktop database is refreshed (`update-desktop-database`) when available, and running Spotify instances are stopped so the next launch picks up the change.
 
 ## Requirements
 
 - Linux with a Wayland session and XWayland available (standard on GNOME/KDE; most compositors ship it)
-- Bash
+- Rust toolchain to build from source (no runtime dependencies; zero crate dependencies), or Bash for the legacy script
 - Spotify installed via Flatpak, Snap, or APT/.deb
 - No root/sudo needed — all changes are per-user
 
 ## Usage
 
 ```text
-./install.sh [install|revert]
+spotify-fix [install|revert]
   install  (default) Auto-detect and fix Flatpak, Snap, and APT/.deb Spotify
   revert             Undo all applied Spotify overrides
 ```
+
+Aliases: `--install`/`-i`, `--revert`/`uninstall`/`--uninstall`/`-u`, `-h`/`--help`.
 
 ## Notes
 
 - Running through XWayland can slightly change scaling behaviour on fractional-scaling setups; if Spotify looks blurry, that's the usual XWayland trade-off. Revert any time.
 - Package updates won't remove the fix: Flatpak overrides and user desktop entries persist across updates.
-- If Spotify one day fixes its native Wayland title bar, just run `./install.sh revert`.
+- If Spotify one day fixes its native Wayland title bar, just run `spotify-fix revert`.
 
 ## License
 
@@ -119,5 +123,3 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 *Not affiliated with, endorsed by, or sponsored by Spotify AB. "Spotify" is a trademark of Spotify AB. This is an unofficial community workaround.*
-
-Pinned script SHA-256: `c643023e30ffd916c1a4f84ee8be890155ccd9bf91b2f05021df2e59f876a5b3` (`install.sh` at the pinned commit).
